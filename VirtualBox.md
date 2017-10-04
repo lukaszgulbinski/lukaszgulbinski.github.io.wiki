@@ -2,5 +2,4 @@
 
 # Setup Virtual Machine for CentOS 7
 
-# Configurate Virtual Machine Network
-
+# Virtual Machine Network Configuration

@@ -1,2 +1,2 @@
 # Downloading & Installing Oracle VirtualBox.
-# Setup VirtualMachine for CentOS 7
+# Setup Virtual Machine for CentOS 7

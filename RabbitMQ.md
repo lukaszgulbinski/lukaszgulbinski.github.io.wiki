@@ -46,7 +46,7 @@ model.ExchangeDeclare(
 ```
 
 ##### Binding Queue To The Exchange
-
+```C#
 // declares queue on the RabbitMQ server
 model.QueueDeclare(
     queue: "queueName",
@@ -61,3 +61,4 @@ model.QueueBind(
     exchange: "git.init.exchange",
     routingKey: "routingKey",
     arguments: null);
+```

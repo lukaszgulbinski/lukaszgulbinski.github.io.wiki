@@ -1,6 +1,6 @@
 #### RabbitMQ
 
-#### Management Plugin
+##### Management Plugin
 
 ```shell
 rabbitmq-plugins enable rabbitmq-managemenet

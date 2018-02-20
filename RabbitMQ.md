@@ -16,4 +16,7 @@ rabbitmqctl stop
 rabbitmq-service start
 ```
 
+##### AMQP 0-9-1
+RabbitMQ use AMQP 0-9-1 protocol to transport messages. High level overview of the protocol can be bound here: https://www.rabbitmq.com/tutorials/amqp-concepts.html#highlevel-overview. Documentation can be found here: https://www.rabbitmq.com/protocol.html;
+
 After that the managemenet plugin will be accesible at `localhost:15672`. Credentials are guest@guest.

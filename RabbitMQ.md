@@ -33,12 +33,12 @@ factory.UserName = "guest";
 factory.Password = "guest";
 
 // create connection
-var connection = factory.CreateConnection();
-
-var model = connection.CreateModel();
+IConnection connection = factory.CreateConnection();
+IModel model = connection.CreateModel();
+IModel model = connection.CreateModel();
 model.ExchangeDeclare(
-    exchange: "",
-    type: "",
+    exchange: "exchangeName",
+    type: ExchangeType.Fanout,
     durable: true,
     autoDelete: false,
     arguments: null);

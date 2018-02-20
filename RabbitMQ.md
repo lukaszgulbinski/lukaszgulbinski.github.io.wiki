@@ -16,4 +16,4 @@ rabbitmqctl stop
 rabbitmq-service start
 ```
 
-After that the managemenet plugin will be accesible at localhost:15672. Credentials are guest\guest.
+After that the managemenet plugin will be accesible at localhost:15672. Credentials are guest@guest.

@@ -21,3 +21,25 @@ After that the managemenet plugin will be accesible at `localhost:15672`. Creden
 
 ##### AMQP 0-9-1
 RabbitMQ use AMQP 0-9-1 protocol to transport messages. High level overview of the protocol can be bound here: https://www.rabbitmq.com/tutorials/amqp-concepts.html#highlevel-overview. Documentation can be found here: https://www.rabbitmq.com/protocol.html;
+
+##### Exchange Declaration
+The following code declares an exchnage
+
+```C#
+// create connection factory
+var factory = new ConnectionFactory();
+factory.HostName = "localhost";
+factory.UserName = "guest";
+factory.Password = "guest";
+
+// create connection
+var connection = factory.CreateConnection();
+
+var model = connection.CreateModel();
+model.ExchangeDeclare(
+    exchange: "",
+    type: "",
+    durable: true,
+    autoDelete: false,
+    arguments: null);
+```

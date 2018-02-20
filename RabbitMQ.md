@@ -62,3 +62,15 @@ model.QueueBind(
     routingKey: "routingKeyName",
     arguments: null);
 ```
+
+##### Sending Messages To The Exchange
+```C#
+Parallel.For(0, 1000, number =>
+{
+    model.BasicPublish(
+        exchange: "exchangeName",
+        routingKey: "routingKeyName");
+                    
+    Encoding.Default.GetBytes($"message {number}");
+});
+```

@@ -35,6 +35,8 @@ factory.Password = "guest";
 // create connection
 var connection = factory.CreateConnection();
 var model = connection.CreateModel();
+
+// declares exchange on the RabbitMQ server
 model.ExchangeDeclare(
     exchange: "exchangeName",
     type: ExchangeType.Fanout,

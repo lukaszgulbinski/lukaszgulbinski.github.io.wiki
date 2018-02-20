@@ -44,3 +44,20 @@ model.ExchangeDeclare(
     autoDelete: false,
     arguments: null);
 ```
+
+##### Binding Queue To The Exchange
+
+// declares queue on the RabbitMQ server
+model.QueueDeclare(
+    queue: "queueName",
+    durable: true,
+    exclusive: false,
+    autoDelete: false,
+    arguments: null);
+
+// binds queue to the exchange
+model.QueueBind(
+    queue: "git.init.queue",
+    exchange: "git.init.exchange",
+    routingKey: "routingKey",
+    arguments: null);

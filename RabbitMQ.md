@@ -57,8 +57,8 @@ model.QueueDeclare(
 
 // binds queue to the exchange
 model.QueueBind(
-    queue: "git.init.queue",
+    queue: "queueName",
     exchange: "git.init.exchange",
-    routingKey: "routingKey",
+    routingKey: "routingKeyName",
     arguments: null);
 ```

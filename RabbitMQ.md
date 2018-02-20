@@ -35,7 +35,6 @@ factory.Password = "guest";
 // create connection
 IConnection connection = factory.CreateConnection();
 IModel model = connection.CreateModel();
-IModel model = connection.CreateModel();
 model.ExchangeDeclare(
     exchange: "exchangeName",
     type: ExchangeType.Fanout,

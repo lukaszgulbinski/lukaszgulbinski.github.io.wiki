@@ -22,6 +22,75 @@ After that the managemenet plugin will be accesible at `localhost:15672`. Creden
 ##### AMQP 0-9-1
 RabbitMQ use AMQP 0-9-1 protocol to transport messages. High level overview of the protocol can be bound here: https://www.rabbitmq.com/tutorials/amqp-concepts.html#highlevel-overview. Documentation can be found here: https://www.rabbitmq.com/protocol.html;
 
+#### Simple Publish -> Consume
+
+```
+class Program
+{
+    static void Main(string[] args)
+    {
+        var factory = new ConnectionFactory() { HostName = "localhost" };
+        using (var connection = factory.CreateConnection())
+        using (var channel = connection.CreateModel())
+        {
+            channel.QueueDeclare(
+                queue: "queue",
+                durable: false,
+                exclusive: false,
+                autoDelete: false,
+                arguments: null);
+
+            Parallel.For(1, 10000, item =>
+            {
+                string message = $"message {item}";
+                var body = Encoding.UTF8.GetBytes(message);
+                channel.BasicPublish(
+                exchange: "",
+                routingKey: "queue",
+                basicProperties: null,
+                body: body);
+            });
+        }
+    }
+}
+```
+
+```
+class Program
+{
+    public static void Main()
+    {
+        var factory = new ConnectionFactory() { HostName = "localhost" };
+        using (var connection = factory.CreateConnection())
+        using (var channel = connection.CreateModel())
+        {
+            channel.QueueDeclare(
+                queue: "queue",
+                durable: false,
+                exclusive: false,
+                autoDelete: false,
+                arguments: null);
+                
+            // declare queue
+            var consumer = new EventingBasicConsumer(channel);
+            consumer.Received += (model, args) =>
+            {
+                var body = args.Body;
+                var message = Encoding.UTF8.GetString(body);
+                Console.WriteLine(message);
+            };
+
+            channel.BasicConsume(
+                queue: "queue",
+                autoAck: true,
+                consumer: consumer);
+                
+            Console.ReadLine();
+        }
+    }
+}
+```
+
 ##### Exchange Declaration
 The following code declares an exchnage
 
